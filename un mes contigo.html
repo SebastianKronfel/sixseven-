@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>un mes contigo</title>
+<meta name="claude:search" content="pagina romantica de primer mes de novios. un corazon blanco que late y suelta corazones al tocarlo, contador de dias juntos, motes cariñosos que cambian con un boton, tarjetas que se voltean con razones para amar y una carta que se escribe sola. estilo nocturno suave con tipografia de letra a mano. parecido a una tarjeta de aniversario digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1fb; --bg2:#e9def7; --ink:#3a2a55; --soft:#6f5d8f;
+  --pearl:#ffffff; --rose:#e8789a; --glow:rgba(232,120,154,.35);
+  --panel:rgba(255,255,255,.7); --line:rgba(58,42,85,.15);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1330; --bg2:#2a1d4a; --ink:#f4eefc; --soft:#b9a8d9;
+    --pearl:#ffffff; --rose:#ff8fb1; --glow:rgba(255,255,255,.35);
+    --panel:rgba(255,255,255,.07); --line:rgba(255,255,255,.18);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1330; --bg2:#2a1d4a; --ink:#f4eefc; --soft:#b9a8d9;
+  --pearl:#ffffff; --rose:#ff8fb1; --glow:rgba(255,255,255,.35);
+  --panel:rgba(255,255,255,.07); --line:rgba(255,255,255,.18);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Quicksand',system-ui,sans-serif; line-height:1.6;
+  background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%) fixed; background-color:var(--bg);
+  overflow-x:hidden;
+}
+#floaty{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl{position:absolute;bottom:-40px;opacity:0;animation:up linear forwards}
+@keyframes up{10%{opacity:.8}100%{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 20px 80px}
+section{padding:56px 0;text-align:center}
+h1,h2{font-family:'Caveat',cursive;font-weight:700;margin:0 0 12px;line-height:1.05}
+h1{font-size:clamp(3rem,13vw,5.2rem)}
+h2{font-size:clamp(2.2rem,8vw,3rem)}
+p{margin:0 0 14px;color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.heart{
+  width:min(62vw,260px);aspect-ratio:1;border:0;background:none;padding:0;
+  filter:drop-shadow(0 0 28px var(--glow)) drop-shadow(0 0 60px var(--glow));
+  animation:beat 2.4s ease-in-out infinite;transition:transform .15s;
+}
+.heart svg{width:100%;height:100%;display:block}
+.heart:active{transform:scale(.9)}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+.hint{font-size:.9rem;opacity:.8}
+.chip{
+  margin-top:10px;border:1px solid var(--line);background:var(--panel);
+  padding:10px 20px;border-radius:999px;transition:transform .2s,background .2s;
+}
+.chip:hover{transform:translateY(-2px);background:var(--rose);color:#fff}
+
+/* contador */
+.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.box{min-width:84px;padding:14px 10px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.box b{display:block;font-family:'Caveat',cursive;font-size:2.6rem;line-height:1;color:var(--rose)}
+.box span{font-size:.85rem;color:var(--soft)}
+
+/* tarjetas que se voltean */
+.grid{display:grid;gap:16px;margin-top:20px}
+.card{perspective:900px;border:0;background:none;padding:0;height:150px;text-align:center}
+.in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:16px;border-radius:26px;background:var(--panel);border:1px solid var(--line);
+}
+.face.back{transform:rotateY(180deg);border-color:var(--rose)}
+.face .emo{font-size:2rem}
+.face .t{font-family:'Caveat',cursive;font-size:1.8rem;font-weight:700}
+.face .x{font-size:.98rem;color:var(--ink)}
+
+/* mote */
+.mote{
+  font-family:'Caveat',cursive;font-size:clamp(2.6rem,11vw,4rem);color:var(--rose);
+  min-height:1.2em;margin:6px 0 14px;transition:opacity .2s,transform .2s;
+}
+.mote.sw{opacity:0;transform:scale(.8)}
+
+/* carta */
+.carta{
+  text-align:left;padding:26px 24px;border-radius:26px;background:var(--panel);border:1px solid var(--line);
+  min-height:220px;font-size:1.05rem;color:var(--ink);white-space:pre-wrap;margin-top:18px;
+}
+.carta:empty::before{content:"toca el boton y se escribe solita";color:var(--soft);font-size:.95rem}
+.fin{font-family:'Caveat',cursive;font-size:2rem;color:var(--rose);margin-top:30px}
+
+.dl{margin-top:16px}
+.dl[hidden]{display:none}
+.theme{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:5;
+  border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.pop{position:fixed;pointer-events:none;z-index:9;font-size:22px;animation:pop .9s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .heart,.fl{animation:none}.in{transition:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="floaty" aria-hidden="true"></div>
+<button class="theme" id="theme" aria-label="cambiar entre claro y oscuro">claro / oscuro</button>
+
+<main>
+  <section class="hero">
+    <p id="saludo" style="margin:0"></p>
+    <h1 id="titulo"></h1>
+    <button class="heart" id="heart" aria-label="tocar el corazon">
+      <svg viewBox="0 0 100 90" aria-hidden="true">
+        <defs><radialGradient id="g" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e1f7"/>
+        </radialGradient></defs>
+        <path fill="url(#g)" d="M50 86C20 62 4 46 4 28 4 15 14 6 26 6c10 0 18 5 24 14C56 11 64 6 74 6c12 0 22 9 22 22 0 18-16 34-46 58z"/>
+      </svg>
+    </button>
+    <p class="hint" id="hint"></p>
+    <a href="#dias" class="chip" style="text-decoration:none;color:inherit">bajar</a>
+  </section>
+
+  <section id="dias">
+    <h2>nuestro tiempo</h2>
+    <p id="dias-txt"></p>
+    <div class="count">
+      <div class="box"><b id="n-dias">0</b><span>dias</span></div>
+      <div class="box"><b id="n-horas">0</b><span>horas</span></div>
+      <div class="box"><b id="n-min">0</b><span>minutos</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>por que te amo</h2>
+    <p>toca cada corazon</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>como te digo hoy</h2>
+    <div class="mote" id="mote">mi vida</div>
+    <button class="chip" id="otro">otro mote</button>
+  </section>
+
+  <section>
+    <h2>una cosita para ti</h2>
+    <button class="chip" id="abrir">abrir carta</button>
+    <div class="carta" id="carta" aria-live="polite"></div>
+    <div class="fin" id="fin"></div>
+    <button class="chip dl" id="bajar" hidden>descargar mi carta</button>
+  </section>
+</main>
+
+<script>
+/* =====================================================
+   aqui cambias todo lo importante sin tocar lo demas
+   ===================================================== */
+const CONFIG = {
+  titulo: "un mes contigo",
+  saludo: "para mi vida",
+  hint: "tocalo, es nuestro corazon blanco",
+  fecha: "2026-11-17T00:00:00",   // dia en que empezaron (cambialo si hace falta)
+  emojis: ["🤍","✨","🤍","💫","🤍"], // lo que flota por el fondo
+  textoDias: "desde que compartimos corazon blanco",
+  motes: ["mi vida","mi amor","mi cielo","mi princesa","mi tesoro","mi reina","preciosa","mi todo","corazon"],
+  razones: [
+    { emoji:"👀", titulo:"tus ojitos", texto:"me miras y se me para el mundo, ahi me quedaria siempre" },
+    { emoji:"🫶", titulo:"tu forma de amarme", texto:"tan bonita y tan tuya, nadie me ha querido asi" },
+    { emoji:"🤍", titulo:"nuestro corazon blanco", texto:"uno solo para los dos, y lo cuido con todo" }
+  ],
+  carta:
+"mi vida,\n\nhoy cumplimos un mes y siento que no me alcanzan las palabras, pero lo intento.\n\nte amo por tus ojitos, que cuando me miran todo se acomoda. y te amo por tu forma de amarme, tan linda, tan de verdad.\n\ngracias por compartir conmigo este corazon blanco. venga, a por mil meses mas.",
+  fin: "te amo 🤍"
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('titulo').textContent = CONFIG.titulo;
+$('saludo').textContent = CONFIG.saludo;
+$('hint').textContent = CONFIG.hint;
+$('dias-txt').textContent = CONFIG.textoDias;
+
+/* corazones flotando de fondo */
+function flota(){
+  if(reduce) return;
+  const el = document.createElement('span');
+  el.className = 'fl';
+  el.textContent = CONFIG.emojis[Math.floor(Math.random()*CONFIG.emojis.length)];
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.fontSize = (14 + Math.random()*20) + 'px';
+  el.style.setProperty('--dx', (Math.random()*80-40) + 'px');
+  el.style.animationDuration = (8 + Math.random()*8) + 's';
+  $('floaty').appendChild(el);
+  setTimeout(()=>el.remove(), 17000);
+}
+setInterval(flota, 900);
+
+/* explosion de corazones al tocar */
+function burst(x, y, n=10){
+  for(let i=0;i<n;i++){
+    const p = document.createElement('span');
+    p.className = 'pop';
+    p.textContent = ['🤍','💗','✨','🤍'][i%4];
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    const a = Math.random()*Math.PI*2, d = 50 + Math.random()*90;
+    p.style.setProperty('--x', Math.cos(a)*d + 'px');
+    p.style.setProperty('--y', Math.sin(a)*d - 30 + 'px');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 950);
+  }
+}
+$('heart').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 14);
+});
+document.addEventListener('pointerdown', e => {
+  if(!e.target.closest('button,a')) burst(e.clientX, e.clientY, 5);
+});
+
+/* contador */
+function cuenta(){
+  const ms = Math.max(0, Date.now() - new Date(CONFIG.fecha).getTime());
+  $('n-dias').textContent = Math.floor(ms/864e5);
+  $('n-horas').textContent = Math.floor(ms/36e5);
+  $('n-min').textContent = Math.floor(ms/6e4).toLocaleString('es');
+}
+cuenta(); setInterval(cuenta, 30000);
+
+/* tarjetas */
+CONFIG.razones.forEach(r => {
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.setAttribute('aria-pressed','false');
+  b.innerHTML = '<div class="in"><div class="face"><span class="emo">'+r.emoji+'</span><span class="t">'+r.titulo+'</span></div>'
+    + '<div class="face back"><span class="x">'+r.texto+'</span></div></div>';
+  b.addEventListener('click', e => {
+    const on = b.classList.toggle('on');
+    b.setAttribute('aria-pressed', on);
+    if(on) burst(e.clientX, e.clientY, 6);
+  });
+  $('grid').appendChild(b);
+});
+
+/* motes */
+let mi = 0;
+$('otro').addEventListener('click', e => {
+  const m = $('mote');
+  m.classList.add('sw');
+  setTimeout(() => {
+    let n; do { n = Math.floor(Math.random()*CONFIG.motes.length); } while(n === mi && CONFIG.motes.length > 1);
+    mi = n; m.textContent = CONFIG.motes[n];
+    m.classList.remove('sw');
+  }, 180);
+  burst(e.clientX, e.clientY, 6);
+});
+
+/* carta que se escribe sola */
+let escribiendo = false;
+$('abrir').addEventListener('click', e => {
+  if(escribiendo) return;
+  escribiendo = true;
+  const c = $('carta'); c.textContent = ''; $('fin').textContent = '';
+  let i = 0;
+  const t = setInterval(() => {
+    c.textContent += CONFIG.carta[i++];
+    if(i >= CONFIG.carta.length){
+      clearInterval(t); escribiendo = false;
+      $('fin').textContent = CONFIG.fin;
+      $('bajar').hidden = false;
+      const r = $('fin').getBoundingClientRect();
+      burst(r.left + r.width/2, r.top, 18);
+    }
+  }, reduce ? 1 : 38);
+  $('abrir').textContent = 'leerla otra vez';
+});
+
+/* descargar la carta (si no se puede descargar, se copia) */
+let dl = null;
+(async () => {
+  try { dl = await claude.use('downloads'); } catch(e) { dl = null; }
+  if(!dl) $('bajar').textContent = 'copiar mi carta';
+})();
+$('bajar').addEventListener('click', async () => {
+  const b = $('bajar');
+  const txt = CONFIG.carta + '\n\n' + CONFIG.fin;
+  try {
+    if(dl){ await dl.save({filename:'mi-carta-de-un-mes.txt', data: txt}); b.textContent = 'guardada 🤍'; }
+    else { await navigator.clipboard.writeText(txt); b.textContent = 'copiada 🤍'; }
+  } catch(e){
+    if(!e || e.code !== 'declined') b.textContent = 'no se pudo, prueba otra vez';
+  }
+});
+
+/* claro / oscuro */
+$('theme').addEventListener('click', () => {
+  const d = document.documentElement;
+  const dark = getComputedStyle(d).getPropertyValue('--bg').trim() === '#1b1330';
+  d.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>
